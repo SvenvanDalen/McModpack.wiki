@@ -1,13 +1,14 @@
 # Uitleg: wat is alles nu
 
 ## Het spel in het kort
-- **Klassen:** Ridder, Magiër, Schurk, met levels (max 30) en vaardigheden.
+- **Klassen:** Ridder, Magiër, Schurk, Samoerai en Onmyoji, met levels (max 30) en vaardigheden.
 - **Quests en verhaal:** opdrachten en gesprekken met figuren in dorpen.
 - **Wereld:** koninkrijken met dorpen; soms een burcht, dungeon of drakengebied ernaast. Zonder zo'n extra plek is er ongeveer een op de drie keer een **grote stad** (64x64, 25 woningen, 200 inwoners). Inwoners zijn een getal; zichtbaar zijn er hooguit 16 figuren, zodat het spel snel blijft.
 - **Ruïnes:** vier soorten (wachttoren, smederij, kapel, drakenkamp) met een ruïnesteen met aanwijzingen en een kist met beloning.
 - **Industrie in drie tijdperken:** waterrad, windmolen, smederij, as, stoomketel, zaag, pers, runesmederij, transportband en glazen buizen.
 - **Rijk:** belastingkist, bouwplantafel, geruchtentafel, machinebord, bliksemafleider, karstation (kolen uit een mijnkar) en treinstation (reis voor de helft van de prijs).
 - **Draak:** eindbaas in het drakengebied.
+- **Japans koninkrijk:** een koninkrijkstype met dorp (huizen, markt, dojo, torii, pagode), kasteel en een tuin met kersenbomen, bamboe, vijver en berg; klassen samoerai en onmyoji, wapens (katana, naginata, boog, shuriken) en eten (rijst, onigiri, sushi, thee). Nog niet in het spel bekeken of gemeten (FPS/RAM). Eetbonussen en klassevaardigheden hebben nog geen effect, de sensei en koning worden nog niet gespawnd.
 
 ## Hoe het is opgebouwd
 - `core/`: de spelregels in gewone Java, zonder Minecraft. Daardoor goed te testen.
