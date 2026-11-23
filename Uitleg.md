@@ -8,7 +8,7 @@
 - **Industrie in drie tijdperken:** waterrad, windmolen, smederij, as, stoomketel, zaag, pers, runesmederij, transportband en glazen buizen.
 - **Rijk:** belastingkist, bouwplantafel, geruchtentafel, machinebord, bliksemafleider, karstation (kolen uit een mijnkar) en treinstation (reis voor de helft van de prijs).
 - **Draak:** eindbaas in het drakengebied.
-- **Japans koninkrijk:** een koninkrijkstype met dorp (huizen, markt, dojo, torii, pagode), kasteel en een tuin met kersenbomen, bamboe, vijver en berg; klassen samoerai en onmyoji, wapens (katana, naginata, boog, shuriken) en eten (rijst, onigiri, sushi, thee). Nog niet in het spel bekeken of gemeten (FPS/RAM). Eetbonussen en klassevaardigheden hebben nog geen effect, de sensei en koning worden nog niet gespawnd.
+- **Japans koninkrijk:** een koninkrijkstype met dorp (huizen, markt, dojo, torii, pagode), kasteel en een tuin met kersenbomen, bamboe, vijver en berg; klassen samoerai en onmyoji, wapens (katana, naginata, boog, shuriken) en eten (rijst, onigiri, sushi, thee). Nog niet in het spel bekeken of gemeten (FPS/RAM). Wapen- en eetwaarden staan in JSON; de 12 klassevaardigheden geven een bonus; de sensei en koning staan in dorp en kasteel (rechtsklik, antwoord met `/dr praat`). Eetbonussen werken nog niet.
 
 ## Hoe het is opgebouwd
 - `core/`: de spelregels in gewone Java, zonder Minecraft. Daardoor goed te testen.

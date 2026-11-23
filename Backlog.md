@@ -197,12 +197,12 @@ Bron: `docs/superpowers/specs/2026-11-18-japans-koninkrijk-design.md`. Alle stor
 | ID | Story | Status | Wat er is en wat nog niet |
 |---|---|---|---|
 | DR-1201 | Koninkrijkstype en thema in data | ✔ klaar (getest) | `KingdomTheme` en Japans type in `KingdomPlacement`; deterministisch per seed, dichtheid tussen 0,5% en 2% (test) |
-| DR-1202 | Klassen samoerai en onmyoji | ✔ klaar, met beperking | Keuze via `/dr klasse`, startset en 6 vaardigheden per klasse uit JSON. De nieuwe vaardigheden hebben nog geen effect (de tooltip zegt dat). Er is geen klassekeuzescherm; het vaardighedenscherm (SkillScreen) met 5 kolommen is niet met de hand gecontroleerd |
-| DR-1203 | Japans dorp en kasteel | ✔ klaar, niet in het spel bekeken | Bouwplannen met huizen, markt, dojo, torii, pagode en kasteel en NPC-plekken. De sensei en de koning worden niet gespawnd (er is geen NPC-mechaniek voor rollen, ook niet voor de westerse koning); de sensei-dialoog is dus onbereikbaar |
+| DR-1202 | Klassen samoerai en onmyoji | ✔ klaar, met beperking | Keuze via `/dr klasse`, startset en 6 vaardigheden per klasse uit JSON. De 12 passieve vaardigheden geven nu een bonus (leven, snelheid, schade, terugslag, herstel of bereik; getallen zijn een eerste inschatting, niet in het spel geprobeerd). Er is geen klassekeuzescherm; het vaardighedenscherm (SkillScreen) met 5 kolommen is niet met de hand gecontroleerd |
+| DR-1203 | Japans dorp en kasteel | ✔ klaar, niet in het spel bekeken | Bouwplannen met huizen, markt, dojo, torii, pagode en kasteel en NPC-plekken. De sensei en de koning worden nu als dorpeling geplaatst; rechtsklik start het gesprek in de chat, antwoorden met `/dr praat <nummer>`. Niet in het spel geprobeerd; de koning-dialoog (`dialogues/koning.json`) is een voorlopige tekst van Claude, nog niet door de eigenaar goedgekeurd |
 | DR-1204 | Japans gebied | deels, open | Tuin met kersenbomen, bamboe, vijver en berg achter het dorp. **Open:** geleidelijke generatie zonder tick-piek is niet gebouwd; dorp en tuin (ongeveer 5.600 plaatsingen) komen in één bouwbeurt (zie meting) |
-| DR-1205 | Wapens | deels (items er, gedrag niet) | Katana, naginata, yumi, shuriken met 16x16-tekstuur. De waarden staan in Java (`core/JapaneseWeapons`), niet in JSON: acceptatie niet letterlijk gehaald. `usableBy` wordt niet afgedwongen, het bereik van de naginata is niet toegepast, de shuriken doet geen 3 schade en de yumi heeft geen trekanimatie. Schadeformule niet in het spel geprobeerd |
-| DR-1206 | Eten | deels (items er, bonussen niet) | Rijst, onigiri, sushi, thee met recepten. De eetbonussen zijn alleen vastgelegd (core), niet toegepast in het spel. Waarden staan in Java, niet in JSON |
-| DR-1207 | Bewoners, quests en buit | ✔ klaar, met beperkingen | Quest, spawnlijst en buittabel; het Japanse kasteel gebruikt eigen buit en spawns. `loot/japans_dorp.json` heeft geen plaatsingshaak (nog ongebruikt). De sensei en de koning worden niet gespawnd |
+| DR-1205 | Wapens | deels (items er, gedrag niet) | Katana, naginata, yumi, shuriken met 16x16-tekstuur. De waarden staan nu in JSON (`items/weapons.json`). `usableBy` wordt niet afgedwongen, het bereik van de naginata is niet toegepast, de shuriken doet geen 3 schade en de yumi heeft geen trekanimatie. Schadeformule niet in het spel geprobeerd |
+| DR-1206 | Eten | deels (items er, bonussen niet) | Rijst, onigiri, sushi, thee met recepten. De eetbonussen zijn alleen vastgelegd (core), niet toegepast in het spel. Waarden staan nu in JSON (`items/food.json`) |
+| DR-1207 | Bewoners, quests en buit | ✔ klaar, met beperkingen | Quest, spawnlijst en buittabel; het Japanse kasteel gebruikt eigen buit en spawns. `loot/japans_dorp.json` heeft geen plaatsingshaak (nog ongebruikt). De sensei en de koning worden gespawnd (zie DR-1203) |
 | DR-1208 | Meting en afronding | deels, open | Wat gemeten kon worden staat hieronder; **Open:** FPS en RAM in het spel zijn **niet gemeten**. README, handleiding, changelog en wiki (lokaal klaargezet) bijgewerkt |
 
 ### Meting DR-1208 (2026-11-18)
@@ -225,15 +225,14 @@ Gemeten met een tijdelijke JUnit-meting (JDK 25, niet meegecommit): het aantal b
 
 | Voorstel | Wat |
 |---|---|
-| Wapen- en eetwaarden naar JSON | `JapaneseWeapons` en eetbonussen uit `data/drakenrijken/` laden (DR-1205/DR-1206 letterlijk halen) |
+| ~~Wapen- en eetwaarden naar JSON~~ ✔ | Gedaan: `items/weapons.json` en `items/food.json` |
 | Eetbonussen toepassen | Onigiri, sushi en thee geven in het spel hun bonus |
 | Wapengedrag afmaken | `usableBy` afdwingen, naginata-bereik, shuriken 3 schade, yumi trekanimatie |
-| Effecten voor klassevaardigheden | De 12 passieve vaardigheden van samoerai en onmyoji kosten en effect geven |
-| NPC-rollen spawnen | Sensei en koning (ook de westerse) echt plaatsen, zodat de sensei-dialoog bereikbaar wordt |
+| ~~Effecten voor klassevaardigheden~~ ✔ | Gedaan: 12 passieve bonussen (`core/JapaneseSkills`); balans nog te proberen |
+| ~~NPC-rollen spawnen~~ ✔ | Gedaan: sensei en koning staan in dorp en kasteel; gesprek via rechtsklik en `/dr praat` |
 | Plaatsingshaak voor `loot/japans_dorp.json` | Buit van het dorp koppelen aan een kist of plek |
 | Geleidelijke generatie | Dorp en tuin over meerdere ticks verdelen als de meting in het spel een piek laat zien |
 | Handmatige controle in het spel | Bouwwerken bekijken, SkillScreen met 5 klassen, spawns en quests spelen |
-
 
 ---
 
@@ -274,7 +273,7 @@ Wat nog open staat kan niet zonder het echte spel, eigen bestanden of een beslui
 | Story | Wat ontbreekt |
 |---|---|
 | DR-005, DR-801, DR-805, DR-807 | Metingen (FPS, RAM, laadtijd) op de doellaptop in het echte spel (ook voor het Japanse koninkrijk, Epic 12) |
-| Epic 12 (zie vervolgstories) | Bouwwerken, SkillScreen met 5 klassen en spawns bekijken in het spel; wapen- en eetgedrag afmaken |
+| Epic 12 (zie vervolgstories) | Bouwwerken, SkillScreen met 5 klassen en spawns bekijken in het spel; wapen- en eetgedrag afmaken; NPC-gesprekken en vaardigheidsbonussen in het spel proberen |
 | DR-903 t/m DR-905 | Speelrondes door een mens in het echte spel |
 | DR-906 | Starten met en zonder Sodium en Lithium in het echte spel |
 | DR-907 | Wacht op de fouten uit de speelrondes (DR-903) |
