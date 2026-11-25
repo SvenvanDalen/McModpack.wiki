@@ -55,4 +55,4 @@ Bron: de 50 ideeën uit de brainstorm (eerder als issues in de oude repo).
 | 168 | Idee 49: Modpack met Sodium, Lithium en een minimap, afgesteld op de doellaptop | open |
 | 169 | Idee 50: Startwereld (vast zaad) voor wie niet zelf wil kiezen | open |
 | 170 | Idee 50: Startwereld (vast zaad) voor wie niet zelf wil kiezen | open |
-| - | Japans koninkrijk (eigen ontwerp, niet uit de 50): dorp, kasteel, tuin, klassen, wapens, eten (Epic 12) | deels: items, bouwplannen, vaardigheidsbonussen en NPC-gesprekken er (niet in het spel geprobeerd); wapen- en eetgedrag en metingen open; zie Backlog |
+| - | Japans koninkrijk (eigen ontwerp, niet uit de 50): dorp, kasteel, tuin, klassen, wapens, eten (Epic 12) | deels: items, bouwplannen, vaardigheidsbonussen en NPC-gesprekken er (niet in het spel geprobeerd); naginata-bereik, shuriken-schade, yumi-animatie en metingen open; zie Backlog |

@@ -200,8 +200,8 @@ Bron: `docs/superpowers/specs/2026-11-18-japans-koninkrijk-design.md`. Alle stor
 | DR-1202 | Klassen samoerai en onmyoji | ✔ klaar, met beperking | Keuze via `/dr klasse`, startset en 6 vaardigheden per klasse uit JSON. De 12 passieve vaardigheden geven nu een bonus (leven, snelheid, schade, terugslag, herstel of bereik; getallen zijn een eerste inschatting, niet in het spel geprobeerd). Er is geen klassekeuzescherm; het vaardighedenscherm (SkillScreen) met 5 kolommen is niet met de hand gecontroleerd |
 | DR-1203 | Japans dorp en kasteel | ✔ klaar, niet in het spel bekeken | Bouwplannen met huizen, markt, dojo, torii, pagode en kasteel en NPC-plekken. De sensei en de koning worden nu als dorpeling geplaatst; rechtsklik start het gesprek in de chat, antwoorden met `/dr praat <nummer>`. Niet in het spel geprobeerd; de koning-dialoog (`dialogues/koning.json`) is een voorlopige tekst van Claude, nog niet door de eigenaar goedgekeurd |
 | DR-1204 | Japans gebied | deels, open | Tuin met kersenbomen, bamboe, vijver en berg achter het dorp. **Open:** geleidelijke generatie zonder tick-piek is niet gebouwd; dorp en tuin (ongeveer 5.600 plaatsingen) komen in één bouwbeurt (zie meting) |
-| DR-1205 | Wapens | deels (items er, gedrag niet) | Katana, naginata, yumi, shuriken met 16x16-tekstuur. De waarden staan nu in JSON (`items/weapons.json`). `usableBy` wordt niet afgedwongen, het bereik van de naginata is niet toegepast, de shuriken doet geen 3 schade en de yumi heeft geen trekanimatie. Schadeformule niet in het spel geprobeerd |
-| DR-1206 | Eten | deels (items er, bonussen niet) | Rijst, onigiri, sushi, thee met recepten. De eetbonussen zijn alleen vastgelegd (core), niet toegepast in het spel. Waarden staan nu in JSON (`items/food.json`) |
+| DR-1205 | Wapens | deels (items er, gedrag niet) | Katana, naginata, yumi, shuriken met 16x16-tekstuur. De waarden staan nu in JSON (`items/weapons.json`). `usableBy` wordt nu afgedwongen bij aanvallen (niet in het spel geprobeerd), het bereik van de naginata is niet toegepast, de shuriken doet geen 3 schade en de yumi heeft geen trekanimatie. Schadeformule niet in het spel geprobeerd |
+| DR-1206 | Eten | deels (items er, bonussen niet) | Rijst, onigiri, sushi, thee met recepten. De eetbonussen worden toegepast bij het opeten (herstel van mana of uithouding, snelheid, herstel); niet in het spel geprobeerd, de getallen zijn een eerste inschatting. Waarden staan nu in JSON (`items/food.json`) |
 | DR-1207 | Bewoners, quests en buit | ✔ klaar, met beperkingen | Quest, spawnlijst en buittabel; het Japanse kasteel gebruikt eigen buit en spawns. `loot/japans_dorp.json` heeft geen plaatsingshaak (nog ongebruikt). De sensei en de koning worden gespawnd (zie DR-1203) |
 | DR-1208 | Meting en afronding | deels, open | Wat gemeten kon worden staat hieronder; **Open:** FPS en RAM in het spel zijn **niet gemeten**. README, handleiding, changelog en wiki (lokaal klaargezet) bijgewerkt |
 
@@ -226,8 +226,8 @@ Gemeten met een tijdelijke JUnit-meting (JDK 25, niet meegecommit): het aantal b
 | Voorstel | Wat |
 |---|---|
 | ~~Wapen- en eetwaarden naar JSON~~ ✔ | Gedaan: `items/weapons.json` en `items/food.json` |
-| Eetbonussen toepassen | Onigiri, sushi en thee geven in het spel hun bonus |
-| Wapengedrag afmaken | `usableBy` afdwingen, naginata-bereik, shuriken 3 schade, yumi trekanimatie |
+| ~~Eetbonussen toepassen~~ ✔ | Gedaan, nog niet in het spel geprobeerd |
+| Wapengedrag afmaken | `usableBy` is afgedwongen ✔; nog open: naginata-bereik, shuriken 3 schade, yumi trekanimatie |
 | ~~Effecten voor klassevaardigheden~~ ✔ | Gedaan: 12 passieve bonussen (`core/JapaneseSkills`); balans nog te proberen |
 | ~~NPC-rollen spawnen~~ ✔ | Gedaan: sensei en koning staan in dorp en kasteel; gesprek via rechtsklik en `/dr praat` |
 | Plaatsingshaak voor `loot/japans_dorp.json` | Buit van het dorp koppelen aan een kist of plek |
